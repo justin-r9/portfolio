@@ -77,11 +77,12 @@ export default async function WorkPage() {
                                     />
                                 </div>
                                 {/* Mobile Image */}
-                                <div className="block sm:hidden relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-800">
+                                <div className="block sm:hidden relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-800">
                                     <ProjectImage
                                         src={project.mobileImageUrl || project.imageUrl}
                                         alt={project.title}
                                         blurDataURL={project.mobileBlurDataURL || project.blurDataURL}
+                                        imageClassName="object-top"
                                     />
                                 </div>
                             </div>
@@ -159,7 +160,7 @@ export default async function WorkPage() {
     );
 }
 
-function ProjectImage({ src, alt, blurDataURL }: { src: string, alt: string, blurDataURL?: string }) {
+function ProjectImage({ src, alt, blurDataURL, imageClassName = "" }: { src: string, alt: string, blurDataURL?: string, imageClassName?: string }) {
     return (
         <Image
             src={src || "https://placehold.co/600x400/png?text=Project+Preview"}
@@ -167,7 +168,7 @@ function ProjectImage({ src, alt, blurDataURL }: { src: string, alt: string, blu
             fill
             placeholder={blurDataURL ? "blur" : "empty"}
             blurDataURL={blurDataURL}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className={`object-cover transition-transform duration-500 group-hover:scale-105 ${imageClassName}`}
         />
     )
 }
