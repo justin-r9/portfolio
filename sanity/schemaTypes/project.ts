@@ -36,11 +36,20 @@ export const project = defineType({
         }),
         defineField({
             name: 'image',
-            title: 'Image',
+            title: 'Desktop Image (Landscape)',
             type: 'image',
             options: {
                 hotspot: true,
                 metadata: ['blurhash', 'lqip', 'palette'], // Exclude exif and location
+            },
+        }),
+        defineField({
+            name: 'mobileImage',
+            title: 'Mobile Image (Portrait)',
+            type: 'image',
+            options: {
+                hotspot: true,
+                metadata: ['blurhash', 'lqip', 'palette'],
             },
         }),
         defineField({

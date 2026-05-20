@@ -10,6 +10,8 @@ interface Project {
     title: string;
     imageUrl: string;
     blurDataURL?: string;
+    mobileImageUrl?: string;
+    mobileBlurDataURL?: string;
     slug: string;
     status: string;
     description?: string;
@@ -27,6 +29,8 @@ async function getProjects() {
       title,
       "imageUrl": image.asset->url,
       "blurDataURL": image.asset->metadata.lqip,
+      "mobileImageUrl": mobileImage.asset->url,
+      "mobileBlurDataURL": mobileImage.asset->metadata.lqip,
       "slug": slug.current,
       status,
       description,
@@ -64,11 +68,20 @@ export default async function WorkPage() {
                         <div key={project.id} className={`flex flex-col gap-12 lg:items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
                             {/* Image Section */}
                             <div className="flex-1">
-                                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-800">
+                                {/* Desktop Image */}
+                                <div className="hidden sm:block relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-800">
                                     <ProjectImage
                                         src={project.imageUrl}
                                         alt={project.title}
                                         blurDataURL={project.blurDataURL}
+                                    />
+                                </div>
+                                {/* Mobile Image */}
+                                <div className="block sm:hidden relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-800">
+                                    <ProjectImage
+                                        src={project.mobileImageUrl || project.imageUrl}
+                                        alt={project.title}
+                                        blurDataURL={project.mobileBlurDataURL || project.blurDataURL}
                                     />
                                 </div>
                             </div>
