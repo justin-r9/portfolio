@@ -5,7 +5,6 @@ export interface BookEntry {
   author: string;
   year: number;
   status: "reading" | "finished";
-  badge: string;
   cover: string;
   note?: string;
 }
@@ -18,9 +17,7 @@ export const BOOKS: BookEntry[] = [
     author: "Pierce Brown",
     year: 2015,
     status: "reading",
-    badge: "Reading now",
     cover: "/books/golden-son.webp",
-    note: "Jumping straight into Book II—still remember the core plot and ending of Red Rising.",
   },
   {
     id: "amazing-maurice",
@@ -28,9 +25,7 @@ export const BOOKS: BookEntry[] = [
     author: "Terry Pratchett",
     year: 2001,
     status: "finished",
-    badge: "Finished · #3",
     cover: "/books/amazing-maurice.webp",
-    note: "Third read in a 3-day sprint.",
   },
   {
     id: "divine-farce",
@@ -38,9 +33,7 @@ export const BOOKS: BookEntry[] = [
     author: "Michael S. A. Graziano",
     year: 2009,
     status: "finished",
-    badge: "Finished · #2",
     cover: "/books/divine-farce.webp",
-    note: "Second read in the 3-day sprint.",
   },
   {
     id: "short-stay-in-hell",
@@ -48,8 +41,6 @@ export const BOOKS: BookEntry[] = [
     author: "Steven L. Peck",
     year: 2009,
     status: "finished",
-    badge: "Finished · #1",
     cover: "/books/short-stay-in-hell.webp",
-    note: "Started the 3-day sprint with this one.",
   },
 ];

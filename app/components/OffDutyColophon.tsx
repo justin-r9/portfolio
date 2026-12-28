@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { ArrowUpRight, Shirt } from "lucide-react";
 import { BOOKS } from "~/data/books";
 import type { BarcaMatch, LichessStats, LiveFeedsPayload } from "~/lib/live-feeds.server";
@@ -96,16 +97,16 @@ export default function OffDutyColophon({
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.12fr_1.08fr_0.85fr]">
-        {/* 1. Culer Corner (Blaugrana + Pedri #8 + Last 5 Matches + Buy me a jersey) */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {/* 1. FC Barcelona (Last 5 Matches + Buy me a jersey) */}
         <article className="barca-surface rounded-[6px] overflow-hidden flex flex-col justify-between min-w-0">
           <div className="barca-stripe" />
           <div className="p-5 flex flex-col flex-1 justify-between gap-5">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[12px] font-semibold text-[#facc15]">
-                  FC Barcelona, Pedri #8
-                </span>
+              <div className="flex items-baseline justify-between gap-2 mb-4">
+                <h3 className="font-serif text-[24px] leading-none text-white">
+                  FC Barcelona
+                </h3>
                 <span className="text-[12px] text-[#cbd5e1] tnum">
                   Last 5 matches
                 </span>
@@ -167,52 +168,60 @@ export default function OffDutyColophon({
           </div>
         </article>
 
-        {/* 2. Reading Log (Git-managed books with local WebP covers) */}
+        {/* 2. Reading (links to /reading for full list) */}
         <article className="surface-plate rounded-[6px] p-5 flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-baseline justify-between gap-2 mb-4">
-              <h3 className="font-serif text-[24px] leading-none ink-primary">Reading</h3>
-              <span className="text-[12px] ink-tertiary tnum">
-                3 finished in 3 days
-              </span>
+              <h3 className="font-serif text-[24px] leading-none ink-primary">
+                <Link to="/reading" className="ink-primary no-underline hover:text-[var(--accent)]">
+                  Reading
+                </Link>
+              </h3>
+              <Link
+                to="/reading"
+                className="text-[12.5px] font-medium ink-accent no-underline hover:underline"
+              >
+                All books
+              </Link>
             </div>
 
             <ul className="list-none p-0 m-0 divide-y divide-[var(--border-hairline)]">
-              {BOOKS.map((book) => (
-                <li key={book.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <img
-                    src={book.cover}
-                    alt={`${book.title} cover`}
-                    width={36}
-                    height={54}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.visibility = "hidden";
-                    }}
-                    className="w-9 h-[54px] object-cover rounded-[3px] img-outline shrink-0 bg-[var(--bg-sunken)]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-[13.5px] font-semibold leading-snug ink-primary break-words">
-                          {book.title}
+              {BOOKS.slice(0, 4).map((book) => (
+                <li key={book.id} className="py-2.5 first:pt-0 last:pb-0">
+                  <Link
+                    to="/reading"
+                    className="group flex items-start gap-3 no-underline"
+                  >
+                    <img
+                      src={book.cover}
+                      alt={`${book.title} cover`}
+                      width={36}
+                      height={54}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.visibility = "hidden";
+                      }}
+                      className="w-9 h-[54px] object-cover rounded-[3px] img-outline shrink-0 bg-[var(--bg-sunken)]"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] font-semibold leading-snug ink-primary group-hover:text-[var(--accent)] transition-colors duration-150 break-words">
+                            {book.title}
+                          </div>
+                          <div className="text-[12px] ink-secondary mt-0.5 break-words">
+                            {book.author}
+                            {book.series ? ` (${book.series})` : ""}
+                          </div>
                         </div>
-                        <div className="text-[12px] ink-secondary mt-0.5 break-words">
-                          {book.author}
-                          {book.series ? ` · ${book.series}` : ""}
-                        </div>
+                        {book.status === "reading" && (
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-soft)] ink-accent">
+                            Reading
+                          </span>
+                        )}
                       </div>
-                      <span
-                        className={`shrink-0 whitespace-nowrap font-mono text-[10.5px] font-medium px-1.5 py-0.5 rounded-[3px] ${
-                          book.status === "reading"
-                            ? "bg-[var(--accent-soft)] ink-accent"
-                            : "surface-sunken ink-tertiary"
-                        }`}
-                      >
-                        {book.badge}
-                      </span>
                     </div>
-                  </div>
+                  </Link>
                 </li>
               ))}
             </ul>

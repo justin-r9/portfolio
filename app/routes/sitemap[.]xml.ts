@@ -8,6 +8,7 @@ export function loader() {
     ...PRODUCTS.map((p) => `/work/${p.slug}`),
     "/writing",
     "/writing/amoled-dsc-forensics",
+    "/reading",
     "/contact",
     "/privacy",
   ];

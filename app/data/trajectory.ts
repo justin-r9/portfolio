@@ -37,28 +37,35 @@ export const TRAJECTORY: TrajectoryEntry[] = [
   {
     period: "2025",
     role: "Chief of Staff",
-    org: "South-East NiMSA Emerging Leaders Forum",
+    org: "South-East NiMSA Emerging Leaders Forum (NiMSA ELF)",
     summary:
       "Directed administrative operations for the zonal executive council and coordinated logistics for regional leadership summits.",
   },
   {
     period: "2025",
     role: "Deputy Campus Representative",
-    org: "NiMSA, UNEC",
+    org: "NiMSA ELF, UNMSA",
     summary:
-      "Co-managed campus-level student mobilization, represented UNEC interests at zonal/national caucuses, and hosted a 2nd MB mental-health webinar.",
+      "Co-managed campus-level NiMSA ELF activities for UNMSA, represented UNEC at zonal and national caucuses, and hosted a 2nd MB mental-health webinar.",
   },
   {
     period: "2024 – 2025",
-    role: "Director of Academics (Class of 2028)",
-    org: "UNN College of Medicine",
+    role: "Director of Academics (200L–300L MBBS)",
+    org: "Class of 2028, UNN College of Medicine",
     summary:
-      "Academic liaison for 450+ medical students, coordinating peer-led Anatomy, Physiology, and Biochemistry tutorials plus a curated digital resource library.",
+      "Elected academic liaison for 450+ MBBS students across 200L and 300L, coordinating peer-led Anatomy, Physiology, and Biochemistry tutorials and maintaining the class digital library.",
+  },
+  {
+    period: "2024",
+    role: "Director of Academics",
+    org: "FYMDSA (First Year Medical & Dental Students Association), UNN",
+    summary:
+      "Served as academic liaison for 150+ first-year medical and dental students, running Physics and Chemistry tutorials, building the digital study library, and organizing the end-of-session debate and awards.",
   },
   {
     period: "2024 – 2025",
     role: "Clinical & Public Health Screening Volunteer",
-    org: "UNMSA / UNN Health Drives",
+    org: "UNMSA / FYMDSA Health Drives",
     summary:
       "Performed Hepatitis A/B/C and HIV rapid diagnostic tests (RDTs), patient intake, and pre-screening counseling during high-volume campus campaigns.",
   },
