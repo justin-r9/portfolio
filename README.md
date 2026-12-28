@@ -1,81 +1,80 @@
-# Iyidobi Chinonye - Portfolio
+# Chinonye Iyidobi — Portfolio (`iyidobi.com`)
 
-A curated portfolio website showcasing engineering projects, creative design, and photography. Built with modern web technologies to deliver a fast, responsive, and visually immersive experience.
+A stateless, zero-database personal portfolio designed as an **Editorial Design Annual** — cool archival cotton paper (`#F6F6F3`) in light mode, **Nocturnal Press Room** (`#0E1013`) in dark mode, paired with `Instrument Serif`, `Public Sans`, and `IBM Plex Mono`.
 
-## ✨ Features
+Built for fast first paint on Nigerian 3G networks and deployed on Cloudflare Workers.
 
-- **Work Showcase (Web Design)**: Detailed case studies of engineering challenges and web solutions.
-- **Photography Interface**: A custom photo grid integrated with Sanity for easy management.
-- **Dynamic Content**: Powered by Sanity CMS for real-time updates without code changes.
-- **Responsive Design**: Mobile-first architecture with smooth transitions and animations.
-- **Embedded Studio**: Manage content directly from the `/studio` route.
+## Architecture
 
-## 🛠️ Tech Stack
+- **Framework:** [React Router v7](https://reactrouter.com/) (SSR on Cloudflare Workers)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + semantic design tokens in `app/app.css` (see `DESIGN.md`)
+- **Runtime:** [Cloudflare Workers](https://workers.cloudflare.com/) via `@cloudflare/vite-plugin` and `wrangler.jsonc`
+- **Content:** Versioned directly in Git under `app/data/` (`projects.ts`, `books.ts`, `trajectory.ts`, `socials.ts`, `amoled-article.ts`) — zero CMS, zero database
+- **Live Feeds:** Real-time, uncached (`no-store`) Lichess ratings/latest game (`@justinr9`) and FC Barcelona all-competitions results via `app/lib/live-feeds.server.ts` and `/api/live-feeds`, with automatic client tab-focus/60s refresh and emergency network-outage fallbacks
+- **Contact & Spam Protection:** `/contact` protected by Cloudflare Worker rate limiting (`CONTACT_LIMITER`), optional Cloudflare Turnstile verification, and ZeptoMail HTTPS API delivery
+- **Brand Assets:** Real WebP plates in `public/work/`, book covers in `public/books/`, and custom Open Graph cards in `public/og/`
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **CMS**: [Sanity](https://www.sanity.io/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Deployment**: [Vercel](https://vercel.com/)
+## Routes
 
-## 🚀 Getting Started
+| Route | Purpose |
+| --- | --- |
+| `/` | Broadsheet hero, featured plates, and Off-Duty colophon (Culer Corner, Reading Log, Live Chess, Stack) |
+| `/work` | Chapter I (4 dedicated product case studies) + Chapter II (expandable Systems, AI & Hardware Lab spec sheets) |
+| `/work/:slug` | Case study monographs (`jfm`, `medix`, `solar-sizer`, `native-grill`) |
+| `/writing` | Technical essays & 1.6M+ Quora archive |
+| `/writing/amoled-dsc-forensics` | *The 36°C Wallpaper Bug* — AMOLED VESA DSC 1.1 kernel forensics postmortem |
+| `/contact` | Inquiry form (Turnstile + rate limiter + ZeptoMail) and verified channels |
+| `/robots.txt`, `/sitemap.xml` | Generated dynamically |
 
-### Prerequisites
+## Local Development
 
-- Node.js 18+ installed
-- npm, yarn, or pnpm
+```bash
+npm install
+npm run dev
+```
 
-### Installation
+For full verification (Wrangler types, React Router typegen, TypeScript, UI/privacy lint check, and production build):
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/yourusername/portfolio.git
-    cd portfolio
-    ```
+```bash
+npm run verify
+```
 
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
+To preview the production Worker locally:
 
-3.  **Set up Environment Variables**:
-    Create a `.env.local` file in the root directory and add your Sanity credentials:
-    ```env
-    NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
-    NEXT_PUBLIC_SANITY_DATASET=production
-    ```
+```bash
+npx wrangler dev --port 8788 --local
+```
 
-4.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
+## Environment Variables & Secrets
 
-    Open [http://localhost:3000](http://localhost:3000) to view the site.
+See `.env.example`. For local Worker testing, put secrets in `.dev.vars` (git-ignored). For production, configure via Wrangler:
 
-## 📝 Managing Content
+```bash
+wrangler secret put ZEPTO_API_TOKEN
+wrangler secret put TURNSTILE_SECRET_KEY
+```
 
-This project uses an embedded Sanity Studio.
+Client-side optional build variables:
+- `VITE_TURNSTILE_SITE_KEY` — enables the Turnstile widget on `/contact`
+- `VITE_PAYSTACK_PUBLIC_KEY` — enables Paystack Inline checkout in the "Buy me a jersey" modal (falls back cleanly to WhatsApp/email pledge when unset)
 
-1.  Navigate to [http://localhost:3000/studio](http://localhost:3000/studio).
-2.  Login with your Sanity credentials.
-3.  You can manage:
-    - **Projects**: Web Design showcase.
-    - **Photos**: Upload and categorize photography.
+## Deployment
 
-### Deployment
+```bash
+npm run deploy
+```
 
-The project is optimized for deployment on Vercel.
+`npm run deploy` runs `npm run verify` followed by `wrangler deploy`. Attach `iyidobi.com` (and `www.iyidobi.com`) as custom domains in the Cloudflare dashboard.
 
-1.  Push your code to GitHub.
-2.  Import the project into Vercel.
-3.  Add the Environment Variables in the Vercel dashboard.
-4.  Deploy!
+## Updating Content
 
-Any changes made to the Sanity Schema will require a `sanity deploy` command or will be automatically handled if the Studio is embedded and deployed with the Next.js app (current setup).
+All portfolio data lives in `app/data/`:
+- Projects & Lab specs: `app/data/projects.ts`
+- Reading log (current & recent books): `app/data/books.ts`
+- Academic/engineering timeline: `app/data/trajectory.ts`
+- Social links: `app/data/socials.ts`
+- Long-form essay data: `app/data/amoled-article.ts`
 
-## 📄 License
+## License
 
-© 2026 Iyidobi Chinonye. All rights reserved.
+© 2026 Chinonye Iyidobi. All rights reserved.
