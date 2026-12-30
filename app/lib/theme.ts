@@ -1,8 +1,8 @@
 export type ResolvedTheme = "light" | "dark";
 
 const STORAGE_KEY = "iyidobi_theme";
-const LIGHT_COLOR = "#F6F6F3";
-const DARK_COLOR = "#0E1013";
+const LIGHT_COLOR = "#F6F5F1";
+const DARK_COLOR = "#111110";
 
 export function readThemeFromDom(): ResolvedTheme {
   if (typeof document === "undefined") return "light";
@@ -41,4 +41,4 @@ export function toggleTheme(): ResolvedTheme {
   return applyTheme(next);
 }
 
-export const THEME_INIT_SCRIPT = `(function(){try{var k="iyidobi_theme",s=localStorage.getItem(k),t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#0E1013":"#F6F6F3");}}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var k="iyidobi_theme",s=localStorage.getItem(k),t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#111110":"#F6F5F1");}}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;

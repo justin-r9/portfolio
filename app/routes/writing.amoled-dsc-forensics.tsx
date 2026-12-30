@@ -18,26 +18,26 @@ export default function AmoledForensicsPage() {
     <main className="annual-container py-10 md:py-14">
       <Link
         to="/writing"
-        className="inline-flex items-center gap-1.5 text-[13px] ink-tertiary no-underline hover:text-[var(--accent)] mb-8"
+        className="inline-flex min-h-10 items-center gap-1.5 text-[14px] ink-tertiary no-underline hover:text-[var(--accent)] mb-6"
       >
-        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.85} />
         Back to writing
       </Link>
 
       <article className="max-w-3xl">
         <header className="pb-8 rule-heavy">
-          <div className="text-[13px] tnum flex flex-wrap gap-3 mb-4">
+          <div className="text-[12px] tnum flex flex-wrap gap-3 mb-4">
             <span className="ink-accent font-medium">Hardware postmortem</span>
             <span className="ink-tertiary">{AMOLED_POSTMORTEM.published}</span>
             <span className="ink-tertiary">{AMOLED_POSTMORTEM.readTime}</span>
           </div>
           <h1
-            className="font-serif text-[clamp(2.5rem,5.4vw,4.2rem)] leading-[0.98] tracking-[-0.02em] ink-primary mb-5"
+            className="font-serif text-[clamp(2.75rem,5.2vw,4.25rem)] leading-[0.98] tracking-[-0.02em] ink-primary mb-5"
             style={{ viewTransitionName: "essay-title-amoled" }}
           >
             {AMOLED_POSTMORTEM.title}
           </h1>
-          <p className="text-[18px] leading-[1.58] ink-secondary max-w-[60ch]">
+          <p className="text-[16px] leading-[1.6] ink-secondary max-w-[60ch]">
             {AMOLED_POSTMORTEM.subtitle}
           </p>
         </header>
@@ -46,8 +46,8 @@ export default function AmoledForensicsPage() {
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6 rule-hairline m-0 tnum">
           {AMOLED_POSTMORTEM.summaryMetrics.map((m) => (
             <div key={m.label}>
-              <dt className="font-mono text-[10.5px] uppercase ink-tertiary mb-1">{m.label}</dt>
-              <dd className="m-0 font-mono text-[20px] font-semibold ink-primary">{m.value}</dd>
+              <dt className="text-[12px] ink-tertiary mb-1">{m.label}</dt>
+              <dd className="m-0 font-mono text-[24px] font-semibold ink-primary">{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -103,12 +103,12 @@ NT37701A vendor driver: esd_check_enable = 0   // panel recovery disabled from f
 
           <h2>3. Controlled elimination matrix</h2>
           <div className="overflow-x-auto my-6">
-            <table className="w-full border-collapse text-left text-[13.5px]">
+            <table className="w-full border-collapse text-left text-[14px]">
               <thead>
-                <tr className="border-b-2 border-[var(--rule-heavy)] font-mono text-[11px] uppercase ink-tertiary">
-                  <th className="py-2.5 pr-4">Isolated A/B Test</th>
-                  <th className="py-2.5 pr-4">Observed Result</th>
-                  <th className="py-2.5">What It Proved</th>
+                <tr className="border-b-2 border-[var(--rule-heavy)] text-[12px] font-medium ink-tertiary">
+                  <th className="py-2.5 pr-4">Isolated A/B test</th>
+                  <th className="py-2.5 pr-4">Observed result</th>
+                  <th className="py-2.5">What it proved</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)]">

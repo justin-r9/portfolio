@@ -286,16 +286,16 @@ export default function ContactPage() {
   return (
     <main className="annual-container py-12 md:py-16">
       <header className="max-w-2xl mb-12">
-        <h1 className="font-serif text-[clamp(2.6rem,5.2vw,4.25rem)] leading-[1.0] tracking-[-0.02em] ink-primary mb-4">
+        <h1 className="font-serif text-[clamp(2.75rem,5.2vw,4.25rem)] leading-[1.0] tracking-[-0.02em] ink-primary mb-4">
           Contact
         </h1>
-        <p className="text-[16.5px] leading-[1.6] ink-secondary">
+        <p className="text-[16px] leading-[1.6] ink-secondary">
           Send a note about product builds, frontend engineering work, or collaborations.
         </p>
       </header>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] items-start">
-        <section className="surface-plate rounded-[6px] p-6 md:p-8 min-w-0">
+        <section className="surface-plate rounded-[8px] p-6 md:p-8 min-w-0">
           <Form method="post" ref={formRef} className="space-y-5" noValidate>
             {/* Hidden honeypot field */}
             <div className="hidden" aria-hidden="true">
@@ -304,7 +304,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="name" className="block text-[13.5px] font-semibold ink-primary mb-1.5">
+              <label htmlFor="name" className="block text-[14px] font-semibold ink-primary mb-1.5">
                 Your name
               </label>
               <input
@@ -321,14 +321,14 @@ export default function ContactPage() {
                 aria-describedby={fieldErrors?.name ? "name-error" : undefined}
               />
               {fieldErrors?.name && (
-                <p id="name-error" className="text-[12.5px] mt-1" style={{ color: "var(--danger-ink)" }}>
+                <p id="name-error" className="text-[12px] mt-1" style={{ color: "var(--danger-ink)" }}>
                   {fieldErrors.name}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-[13.5px] font-semibold ink-primary mb-1.5">
+              <label htmlFor="email" className="block text-[14px] font-semibold ink-primary mb-1.5">
                 Email address
               </label>
               <input
@@ -345,14 +345,14 @@ export default function ContactPage() {
                 aria-describedby={fieldErrors?.email ? "email-error" : undefined}
               />
               {fieldErrors?.email && (
-                <p id="email-error" className="text-[12.5px] mt-1" style={{ color: "var(--danger-ink)" }}>
+                <p id="email-error" className="text-[12px] mt-1" style={{ color: "var(--danger-ink)" }}>
                   {fieldErrors.email}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-[13.5px] font-semibold ink-primary mb-1.5">
+              <label htmlFor="message" className="block text-[14px] font-semibold ink-primary mb-1.5">
                 Message
               </label>
               <textarea
@@ -368,7 +368,7 @@ export default function ContactPage() {
                 aria-describedby={fieldErrors?.message ? "message-error" : undefined}
               />
               {fieldErrors?.message && (
-                <p id="message-error" className="text-[12.5px] mt-1" style={{ color: "var(--danger-ink)" }}>
+                <p id="message-error" className="text-[12px] mt-1" style={{ color: "var(--danger-ink)" }}>
                   {fieldErrors.message}
                 </p>
               )}
@@ -412,7 +412,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="btn-ink w-full sm:w-auto min-w-[168px] disabled:opacity-60"
+              className="btn-accent w-full sm:w-auto min-w-[168px] disabled:opacity-60"
             >
               {isSubmitting ? "Sending message..." : "Send message"}
             </button>
@@ -420,27 +420,27 @@ export default function ContactPage() {
         </section>
 
         <aside className="space-y-6 min-w-0">
-          <div className="surface-plate rounded-[6px] p-6">
-            <h2 className="text-[13px] font-medium ink-tertiary mb-3">
+          <div className="surface-plate rounded-[8px] p-6">
+            <h2 className="text-[12px] font-medium ink-tertiary mb-3">
               Fastest reply
             </h2>
-            <p className="text-[14.5px] ink-secondary leading-[1.58] mb-4">
-              For quick project scoping or urgent questions, WhatsApp is usually fastest.
+            <p className="text-[14px] ink-secondary leading-[1.58] mb-4">
+              For quick questions or project details, WhatsApp is fastest.
             </p>
             <a
               href="https://wa.me/2348166454746"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ink w-full"
+              className="btn-ink btn-icon-left w-full"
             >
-              <MessageCircle className="h-4 w-4" strokeWidth={2} />
+              <MessageCircle className="h-4 w-4" strokeWidth={1.85} />
               Chat on WhatsApp
             </a>
           </div>
 
-          <div className="surface-plate rounded-[6px] p-6">
-            <h2 className="text-[13px] font-medium ink-tertiary mb-3">
-              Other channels
+          <div className="surface-plate rounded-[8px] p-6">
+            <h2 className="text-[12px] font-medium ink-tertiary mb-2">
+              Channels
             </h2>
             <ul className="list-none p-0 m-0 divide-y divide-[var(--border-hairline)]">
               {SOCIAL_LINKS.map((s) => (
@@ -449,12 +449,12 @@ export default function ContactPage() {
                     href={s.href}
                     target={s.external ? "_blank" : undefined}
                     rel={s.external ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between gap-3 py-2.5 text-[14px] ink-primary no-underline hover:text-[var(--accent)] transition-colors duration-150"
+                    className="flex min-h-11 items-center justify-between gap-3 py-2 text-[14px] ink-primary no-underline hover:text-[var(--accent)] transition-colors duration-150"
                   >
                     <span className="font-medium shrink-0">{s.label}</span>
                     <span className="inline-flex items-center gap-1 font-mono text-[12px] ink-tertiary min-w-0 break-all text-right">
                       {s.handle}
-                      {s.external && <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />}
+                      {s.external && <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />}
                     </span>
                   </a>
                 </li>

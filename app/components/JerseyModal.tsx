@@ -164,7 +164,7 @@ export default function JerseyModal({ open, onClose }: JerseyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       style={{ backgroundColor: "rgba(8, 12, 22, 0.72)", backdropFilter: "blur(6px)" }}
       onClick={onClose}
       role="dialog"
@@ -173,7 +173,7 @@ export default function JerseyModal({ open, onClose }: JerseyModalProps) {
     >
       <div
         ref={dialogRef}
-        className="barca-surface w-full max-w-[440px] max-h-[90svh] overflow-y-auto rounded-[10px] my-auto"
+        className="modal-panel barca-surface w-full max-w-[440px] max-h-[90svh] overflow-y-auto rounded-[8px] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="barca-stripe sticky top-0 z-10" />
@@ -221,7 +221,7 @@ export default function JerseyModal({ open, onClose }: JerseyModalProps) {
                       : "border-white/15 bg-white/5 text-[#e2e8f0] hover:border-white/30"
                   }`}
                 >
-                  <div className={`text-[11px] truncate ${active ? "text-[#facc15]" : "text-[#94a3b8]"}`}>
+                  <div className={`text-[12px] truncate ${active ? "text-[#facc15]" : "text-[#cbd5e1]"}`}>
                     {tier.label}
                   </div>
                   <div className="font-mono text-[14px] font-semibold tnum mt-0.5 whitespace-nowrap">

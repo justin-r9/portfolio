@@ -15,6 +15,10 @@ interface OffDutyColophonProps {
 const MIN_REFRESH_INTERVAL_MS = 15_000;
 const POLL_INTERVAL_MS = 60_000;
 
+function compactFixture(fixture: string): string {
+  return fixture.replace(/\bBarcelona\b/g, "Barça");
+}
+
 export default function OffDutyColophon({
   barcaMatches,
   lichess,
@@ -92,14 +96,15 @@ export default function OffDutyColophon({
   return (
     <section id="off-duty" className="pt-16 scroll-mt-24">
       <div className="mb-6">
-        <h2 className="font-serif text-[clamp(2rem,3.5vw,2.6rem)] leading-[1.06] tracking-[-0.015em] ink-primary">
+        <h2 className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.08] tracking-[-0.015em] ink-primary">
           Off-Duty
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {/* Asymmetric 3-column grid so Barça fixtures breathe without truncating */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.32fr_1.02fr_0.92fr]">
         {/* 1. FC Barcelona (Last 5 Matches + Buy me a jersey) */}
-        <article className="barca-surface rounded-[6px] overflow-hidden flex flex-col justify-between min-w-0">
+        <article className="barca-surface rounded-[8px] overflow-hidden flex flex-col justify-between min-w-0">
           <div className="barca-stripe" />
           <div className="p-5 flex flex-col flex-1 justify-between gap-5">
             <div>
@@ -114,36 +119,36 @@ export default function OffDutyColophon({
 
               <div className="divide-y divide-white/10">
                 {liveBarca.length === 0 ? (
-                  <p className="py-4 text-[13px] text-[#cbd5e1]">
+                  <p className="py-4 text-[14px] text-[#cbd5e1]">
                     Recent FC Barcelona fixtures are temporarily unavailable.
                   </p>
                 ) : (
                   liveBarca.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between gap-2 py-2 text-[13px] tnum"
+                      className="flex items-center justify-between gap-2.5 py-2 text-[14px] tnum"
                     >
-                      <span className="font-mono text-[11px] text-[#94a3b8] w-12 shrink-0 whitespace-nowrap">
+                      <span className="font-mono text-[12px] text-[#cbd5e1] w-14 shrink-0 whitespace-nowrap">
                         {m.dateLabel}
                       </span>
-                      <span className="font-mono text-[10px] text-[#94a3b8]/90 uppercase w-7 shrink-0 whitespace-nowrap">
+                      <span className="font-mono text-[12px] text-[#94a3b8] uppercase w-8 shrink-0 whitespace-nowrap">
                         {m.competition}
                       </span>
                       <span
                         title={m.fixture}
                         className="flex-1 min-w-0 truncate text-[#f8fafc] font-medium"
                       >
-                        {m.fixture}
+                        {compactFixture(m.fixture)}
                       </span>
                       <span className="font-mono text-[12px] text-[#e2e8f0] shrink-0 whitespace-nowrap">
                         {m.score}
                       </span>
                       <span
-                        className={`font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[3px] shrink-0 whitespace-nowrap ${
+                        className={`font-mono text-[12px] font-semibold px-1.5 py-0.5 rounded-[4px] shrink-0 whitespace-nowrap ${
                           m.result === "LIVE"
                             ? "bg-[#a50044] text-[#facc15]"
                             : m.result === "W"
-                              ? "bg-[#edbb00]/20 text-[#facc15]"
+                              ? "bg-[#dfb62a]/20 text-[#facc15]"
                               : m.result === "D"
                                 ? "bg-white/15 text-[#e2e8f0]"
                                 : "bg-[#ef4444]/25 text-[#fca5a5]"
@@ -160,26 +165,29 @@ export default function OffDutyColophon({
             <button
               type="button"
               onClick={onOpenJersey}
-              className="barca-gold-btn w-full text-[13.5px]"
+              className="barca-gold-btn w-full text-[14px]"
             >
-              <Shirt className="h-4 w-4" strokeWidth={2} />
+              <Shirt className="h-4 w-4 shrink-0" strokeWidth={1.85} />
               Buy me a jersey (Pedri #8)
             </button>
           </div>
         </article>
 
         {/* 2. Reading (links to /reading for full list) */}
-        <article className="surface-plate rounded-[6px] p-5 flex flex-col justify-between min-w-0">
+        <article className="surface-plate rounded-[8px] p-5 flex flex-col justify-between min-w-0">
           <div>
-            <div className="flex items-baseline justify-between gap-2 mb-4">
+            <div className="flex items-center justify-between gap-2 mb-3">
               <h3 className="font-serif text-[24px] leading-none ink-primary">
-                <Link to="/reading" className="ink-primary no-underline hover:text-[var(--accent)]">
+                <Link
+                  to="/reading"
+                  className="inline-flex min-h-10 items-center -my-2 ink-primary no-underline hover:text-[var(--accent)]"
+                >
                   Reading
                 </Link>
               </h3>
               <Link
                 to="/reading"
-                className="text-[12.5px] font-medium ink-accent no-underline hover:underline"
+                className="inline-flex min-h-10 items-center -my-2 px-1 text-[12px] font-medium ink-accent no-underline hover:underline"
               >
                 All books
               </Link>
@@ -190,7 +198,7 @@ export default function OffDutyColophon({
                 <li key={book.id} className="py-2.5 first:pt-0 last:pb-0">
                   <Link
                     to="/reading"
-                    className="group flex items-start gap-3 no-underline"
+                    className="group flex min-h-11 items-start gap-3 no-underline"
                   >
                     <img
                       src={book.cover}
@@ -201,12 +209,12 @@ export default function OffDutyColophon({
                       onError={(e) => {
                         e.currentTarget.style.visibility = "hidden";
                       }}
-                      className="w-9 h-[54px] object-cover rounded-[3px] img-outline shrink-0 bg-[var(--bg-sunken)]"
+                      className="w-9 h-[54px] object-cover rounded-[4px] img-outline shrink-0 bg-[var(--bg-sunken)]"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="text-[13.5px] font-semibold leading-snug ink-primary group-hover:text-[var(--accent)] transition-colors duration-150 break-words">
+                          <div className="text-[14px] font-semibold leading-snug ink-primary group-hover:text-[var(--accent)] transition-colors duration-150 break-words">
                             {book.title}
                           </div>
                           <div className="text-[12px] ink-secondary mt-0.5 break-words">
@@ -215,7 +223,7 @@ export default function OffDutyColophon({
                           </div>
                         </div>
                         {book.status === "reading" && (
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-soft)] ink-accent">
+                          <span className="shrink-0 whitespace-nowrap text-[12px] font-medium px-2 py-0.5 rounded-[4px] bg-[var(--accent-soft)] ink-accent">
                             Reading
                           </span>
                         )}
@@ -229,17 +237,17 @@ export default function OffDutyColophon({
         </article>
 
         {/* 3. Live Chess (Pure SVG board, zero animated GIFs) */}
-        <article className="surface-plate rounded-[6px] p-5 flex flex-col justify-between gap-4 min-w-0">
-          <div className="flex items-baseline justify-between gap-2">
+        <article className="surface-plate rounded-[8px] p-5 flex flex-col justify-between gap-4 min-w-0">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="font-serif text-[24px] leading-none ink-primary">Chess</h3>
             <a
               href={liveLichess.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 font-mono text-[11.5px] ink-accent no-underline hover:underline"
+              className="inline-flex min-h-10 items-center -my-2 px-1 gap-0.5 font-mono text-[12px] ink-accent no-underline hover:underline"
             >
               @{liveLichess.username}
-              <ArrowUpRight className="h-3 w-3" strokeWidth={1.8} />
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
             </a>
           </div>
 
@@ -254,20 +262,20 @@ export default function OffDutyColophon({
             )}
             <dl className="m-0 flex flex-col gap-2.5 tnum min-w-0">
               <div>
-                <dt className="font-mono text-[11px] ink-tertiary uppercase">Bullet</dt>
-                <dd className="m-0 font-mono text-[19px] font-semibold ink-primary leading-tight">
+                <dt className="text-[12px] ink-tertiary">Bullet</dt>
+                <dd className="m-0 font-mono text-[24px] font-semibold ink-primary leading-tight">
                   {liveLichess.bullet}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] ink-tertiary uppercase">Blitz</dt>
-                <dd className="m-0 font-mono text-[19px] font-semibold ink-primary leading-tight">
+                <dt className="text-[12px] ink-tertiary">Blitz</dt>
+                <dd className="m-0 font-mono text-[24px] font-semibold ink-primary leading-tight">
                   {liveLichess.blitz}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] ink-tertiary uppercase">Rapid</dt>
-                <dd className="m-0 font-mono text-[19px] font-semibold ink-primary leading-tight">
+                <dt className="text-[12px] ink-tertiary">Rapid</dt>
+                <dd className="m-0 font-mono text-[24px] font-semibold ink-primary leading-tight">
                   {liveLichess.rapid}
                 </dd>
               </div>
@@ -279,7 +287,7 @@ export default function OffDutyColophon({
               href={`https://lichess.org/${liveLichess.latestGame.id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="pt-3 rule-top-hairline flex items-center justify-between gap-2 text-[12px] ink-secondary no-underline hover:text-[var(--accent)] transition-colors duration-150"
+              className="pt-2 rule-top-hairline flex min-h-10 items-center justify-between gap-2 text-[12px] ink-secondary no-underline hover:text-[var(--accent)] transition-colors duration-150"
             >
               <span
                 title={liveLichess.latestGame.opening}
@@ -287,7 +295,7 @@ export default function OffDutyColophon({
               >
                 {liveLichess.latestGame.opening} ({liveLichess.latestGame.movesCount} ply)
               </span>
-              <span className="font-mono text-[11px] font-semibold shrink-0">
+              <span className="font-mono text-[12px] font-semibold shrink-0">
                 {liveLichess.latestGame.outcome}
               </span>
             </a>

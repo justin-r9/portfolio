@@ -32,14 +32,14 @@ export const TRAJECTORY: TrajectoryEntry[] = [
     role: "Deputy Local Officer, SCOPH",
     org: "NiMSA / UNMSA",
     summary:
-      "Served as Deputy Local Officer for the Standing Committee on Public Health (SCOPH), supporting campus public health campaigns and student coordination.",
+      "Helped plan UNMSA public health campaigns and coordinate student volunteers for SCOPH.",
   },
   {
     period: "2025",
     role: "Chief of Staff",
     org: "South-East NiMSA Emerging Leaders Forum (NiMSA ELF)",
     summary:
-      "Directed administrative operations for the zonal executive council and coordinated logistics for regional leadership summits.",
+      "Ran operations for the South-East executive council and organized regional leadership summits.",
   },
   {
     period: "2025",
@@ -67,7 +67,7 @@ export const TRAJECTORY: TrajectoryEntry[] = [
     role: "Clinical & Public Health Screening Volunteer",
     org: "UNMSA / FYMDSA Health Drives",
     summary:
-      "Performed Hepatitis A/B/C and HIV rapid diagnostic tests (RDTs), patient intake, and pre-screening counseling during high-volume campus campaigns.",
+      "Ran Hepatitis A/B/C and HIV rapid tests, patient intake, and pre-screening counseling during campus health drives.",
   },
   {
     period: "Jul – Aug 2021",

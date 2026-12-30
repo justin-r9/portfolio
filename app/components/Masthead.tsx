@@ -50,7 +50,7 @@ export default function Masthead() {
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center gap-2.5 ink-primary no-underline shrink-0 pressable"
+            className="inline-flex min-h-11 items-center gap-2.5 ink-primary no-underline shrink-0 pressable"
           >
             <img
               src="/favicon.svg"
@@ -59,13 +59,13 @@ export default function Masthead() {
               height={26}
               className="shrink-0"
             />
-            <span className="font-sans text-[15px] font-semibold tracking-[0.02em]">
+            <span className="font-sans text-[14px] font-semibold tracking-[0.01em]">
               Chinonye Iyidobi
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-center gap-2" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
               const isHash = item.href.includes("#");
               const active =
@@ -76,8 +76,10 @@ export default function Masthead() {
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`text-[14px] no-underline py-2 transition-colors duration-150 ${
-                    active ? "ink-accent font-semibold" : "ink-secondary hover:text-[var(--ink-primary)]"
+                  className={`inline-flex min-h-10 min-w-10 items-center justify-center px-3 text-[14px] no-underline rounded-[4px] transition-colors duration-150 ${
+                    active
+                      ? "ink-accent font-semibold"
+                      : "ink-secondary hover:text-[var(--ink-primary)] hover:bg-[var(--bg-sunken)]"
                   }`}
                 >
                   {item.label}
@@ -86,10 +88,10 @@ export default function Masthead() {
             })}
             <Link
               to="/contact"
-              className={`text-[14px] font-semibold no-underline py-2 transition-colors duration-150 ${
+              className={`inline-flex min-h-10 min-w-10 items-center justify-center px-3 text-[14px] font-semibold no-underline rounded-[4px] transition-colors duration-150 ${
                 location.pathname === "/contact"
-                  ? "ink-primary underline underline-offset-4"
-                  : "ink-accent hover:opacity-80"
+                  ? "ink-primary underline"
+                  : "ink-accent hover:bg-[var(--bg-sunken)]"
               }`}
             >
               Contact
@@ -99,10 +101,12 @@ export default function Masthead() {
               onClick={handleThemeToggle}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] ink-secondary hover:bg-[var(--bg-sunken)] hover:text-[var(--ink-primary)] cursor-pointer"
+              className="pressable ml-1 inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] ink-secondary hover:bg-[var(--bg-sunken)] hover:text-[var(--ink-primary)] cursor-pointer"
             >
-              <Sun className="h-4 w-4 theme-icon-sun" strokeWidth={1.8} />
-              <Moon className="h-4 w-4 theme-icon-moon" strokeWidth={1.8} />
+              <span className="theme-icon-wrap" aria-hidden="true">
+                <Sun className="h-4 w-4 theme-icon-sun" strokeWidth={1.85} />
+                <Moon className="h-4 w-4 theme-icon-moon" strokeWidth={1.85} />
+              </span>
             </button>
           </nav>
 
@@ -114,8 +118,10 @@ export default function Masthead() {
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] ink-primary"
             >
-              <Sun className="h-4 w-4 theme-icon-sun" strokeWidth={1.8} />
-              <Moon className="h-4 w-4 theme-icon-moon" strokeWidth={1.8} />
+              <span className="theme-icon-wrap" aria-hidden="true">
+                <Sun className="h-4 w-4 theme-icon-sun" strokeWidth={1.85} />
+                <Moon className="h-4 w-4 theme-icon-moon" strokeWidth={1.85} />
+              </span>
             </button>
             <button
               type="button"
@@ -124,7 +130,11 @@ export default function Masthead() {
               aria-expanded={mobileOpen}
               className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] ink-primary"
             >
-              {mobileOpen ? <X className="h-5 w-5" strokeWidth={1.8} /> : <Menu className="h-5 w-5" strokeWidth={1.8} />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.85} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.85} />
+              )}
             </button>
           </div>
         </div>
@@ -141,7 +151,7 @@ export default function Masthead() {
                 key={item.href}
                 to={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between min-h-11 px-2 text-[16px] font-medium ink-primary no-underline rounded-[4px] hover:bg-[var(--bg-sunken)]"
+                className="flex items-center justify-between min-h-11 px-3 text-[16px] font-medium ink-primary no-underline rounded-[4px] hover:bg-[var(--bg-sunken)]"
               >
                 <span>{item.label}</span>
               </Link>
@@ -149,7 +159,7 @@ export default function Masthead() {
             <Link
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between min-h-11 px-2 text-[16px] font-semibold ink-accent no-underline rounded-[4px] hover:bg-[var(--bg-sunken)]"
+              className="flex items-center justify-between min-h-11 px-3 text-[16px] font-semibold ink-accent no-underline rounded-[4px] hover:bg-[var(--bg-sunken)]"
             >
               <span>Contact</span>
             </Link>

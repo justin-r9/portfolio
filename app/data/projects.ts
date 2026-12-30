@@ -191,7 +191,7 @@ export const PRODUCTS: ProductCaseStudy[] = [
     shortTitle: "System Sizer",
     tagline: "Nigerian solar load calculator with a printable PDF specification sheet.",
     summary:
-      "Zero-database inverter, battery, and solar array sizing engine with progressive disclosure and a clean Ctrl+P engineering manifest.",
+      "Calculates Nigerian inverter, battery, and solar panel sizes in the browser, with a printable PDF spec sheet.",
     liveUrl: "https://portfolio-solar-sizer.vercel.app/",
     repoUrl: "https://github.com/justin-r9/portfolio-solar-sizer",
     desktopImage: "/work/solar-desktop.webp",

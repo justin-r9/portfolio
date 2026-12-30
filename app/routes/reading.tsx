@@ -20,14 +20,14 @@ export default function ReadingPage() {
     <main className="annual-container py-10 md:py-14">
       <Link
         to="/#off-duty"
-        className="inline-flex items-center gap-1.5 text-[13px] ink-tertiary no-underline hover:text-[var(--accent)] mb-8"
+        className="inline-flex min-h-10 items-center gap-1.5 text-[14px] ink-tertiary no-underline hover:text-[var(--accent)] mb-6"
       >
-        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.85} />
         Back home
       </Link>
 
       <header className="max-w-2xl mb-12">
-        <h1 className="font-serif text-[clamp(2.6rem,5.2vw,4.25rem)] leading-[1.0] tracking-[-0.02em] ink-primary mb-3">
+        <h1 className="font-serif text-[clamp(2.75rem,5.2vw,4.25rem)] leading-[1.0] tracking-[-0.02em] ink-primary mb-3">
           Reading
         </h1>
         <p className="text-[16px] leading-[1.6] ink-secondary">
@@ -38,11 +38,13 @@ export default function ReadingPage() {
       {reading.length > 0 && (
         <section className="mb-14">
           <div className="pb-3 rule-heavy mb-6">
-            <h2 className="font-serif text-[26px] leading-none ink-primary">Currently reading</h2>
+            <h2 className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.08] ink-primary">
+              Currently reading
+            </h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reading.map((book) => (
-              <article key={book.id} className="surface-plate rounded-[6px] p-4 flex items-start gap-4">
+              <article key={book.id} className="surface-plate rounded-[8px] p-4 flex items-start gap-4">
                 <img
                   src={book.cover}
                   alt={`${book.title} cover`}
@@ -54,10 +56,10 @@ export default function ReadingPage() {
                   className="w-16 h-24 object-cover rounded-[4px] img-outline shrink-0 bg-[var(--bg-sunken)]"
                 />
                 <div className="min-w-0">
-                  <h3 className="text-[15.5px] font-semibold leading-snug ink-primary break-words">
+                  <h3 className="text-[16px] font-semibold leading-snug ink-primary break-words">
                     {book.title}
                   </h3>
-                  <p className="text-[13.5px] ink-secondary mt-1">
+                  <p className="text-[14px] ink-secondary mt-1">
                     {book.author}
                     {book.series ? ` (${book.series})` : ""}
                   </p>
@@ -71,14 +73,16 @@ export default function ReadingPage() {
 
       <section>
         <div className="flex items-baseline justify-between gap-2 pb-3 rule-heavy mb-6">
-          <h2 className="font-serif text-[26px] leading-none ink-primary">Finished</h2>
-          <span className="text-[13px] ink-tertiary tnum">
+          <h2 className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.08] ink-primary">
+            Finished
+          </h2>
+          <span className="text-[12px] ink-tertiary tnum">
             {finished.length} {finished.length === 1 ? "book" : "books"}
           </span>
         </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {finished.map((book) => (
-            <article key={book.id} className="surface-plate rounded-[6px] p-4 flex items-start gap-4">
+            <article key={book.id} className="surface-plate rounded-[8px] p-4 flex items-start gap-4">
               <img
                 src={book.cover}
                 alt={`${book.title} cover`}
@@ -91,10 +95,10 @@ export default function ReadingPage() {
                 className="w-16 h-24 object-cover rounded-[4px] img-outline shrink-0 bg-[var(--bg-sunken)]"
               />
               <div className="min-w-0">
-                <h3 className="text-[15.5px] font-semibold leading-snug ink-primary break-words">
+                <h3 className="text-[16px] font-semibold leading-snug ink-primary break-words">
                   {book.title}
                 </h3>
-                <p className="text-[13.5px] ink-secondary mt-1">
+                <p className="text-[14px] ink-secondary mt-1">
                   {book.author}
                   {book.series ? ` (${book.series})` : ""}
                 </p>
