@@ -11,12 +11,21 @@ export interface BookEntry {
 
 export const BOOKS: BookEntry[] = [
   {
+    id: "morning-star",
+    title: "Morning Star",
+    series: "Red Rising #3",
+    author: "Pierce Brown",
+    year: 2016,
+    status: "reading",
+    cover: "/books/morning-star.webp",
+  },
+  {
     id: "golden-son",
     title: "Golden Son",
     series: "Red Rising #2",
     author: "Pierce Brown",
     year: 2015,
-    status: "reading",
+    status: "finished",
     cover: "/books/golden-son.webp",
   },
   {
